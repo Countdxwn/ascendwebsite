@@ -10,8 +10,8 @@ PHONE_SHOWN = "+1 866 864 9281"
 EMAIL = "chris@tryascendmarketing.com"
 PRIVACY_BASE = "https://go.tryascendmarketing.com"
 SITE = "https://tryascendmarketing.com"
-PRICES = {"USD": {"single": 199, "intro": 99, "launch": 499, "monthly": 699},
-          "CAD": {"single": 269, "intro": 135, "launch": 675, "monthly": 945}}
+PRICES = {"USD": {"single": 199, "intro": 99, "launch": 499, "monthly": 699, "ph10": 149, "ph25": 299},
+          "CAD": {"single": 269, "intro": 135, "launch": 675, "monthly": 945, "ph10": 199, "ph25": 399}}
 
 STROKE = 'fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"'
 WHITE = 'fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"'
@@ -56,6 +56,8 @@ EN = dict(
     p2h="Launch pack", p2n="3 videos", p2a="3 cinematic video ads", p2b="A consistent look across your ads", p2c="Ideal for a launch or a season",
     p3h="Monthly", p3n="4 videos every month", p3a="4 fresh ads every month", p3b="Stay visible all year", p3c="One simple monthly price",
     per_month="/mo", popular="Best value", choose="Get started",
+    ph_h="Professional photos", ph_p="More images like your free ones, for your website, product pages, menu and social media.",
+    ph_10="10 photos", ph_25="25 photos",
     about_k="Who we are", about_h="A small studio with a big-screen eye.",
     about_p="Ascend Marketing is a Quebec-based video studio that helps local businesses look as good as the big brands. We believe a cinematic ad shouldn't be reserved for companies with film-crew budgets.",
     v1h="Made in Quebec", v1p="We're a local business ourselves. We work in English and French with shops, restaurants, salons and studios across Canada, the US and beyond.",
@@ -106,6 +108,8 @@ FR = dict(
     p2h="Forfait lancement", p2n="3 vidéos", p2a="3 pubs vidéo cinématiques", p2b="Un style cohérent d'une pub à l'autre", p2c="Idéal pour un lancement ou une saison",
     p3h="Mensuel", p3n="4 vidéos chaque mois", p3a="4 nouvelles pubs chaque mois", p3b="Restez visible toute l'année", p3c="Un prix mensuel simple",
     per_month="/mois", popular="Meilleure valeur", choose="Commencer",
+    ph_h="Photos professionnelles", ph_p="D'autres images comme vos images gratuites, pour votre site web, vos pages produits, votre menu et vos réseaux sociaux.",
+    ph_10="10 photos", ph_25="25 photos",
     about_k="Qui sommes-nous", about_h="Un petit studio avec un regard de grand écran.",
     about_p="Ascend Marketing est un studio vidéo québécois qui aide les entreprises locales à paraître aussi bien que les grandes marques. Selon nous, une pub cinématique ne devrait pas être réservée aux entreprises avec des budgets de tournage.",
     v1h="Fait au Québec", v1p="Nous sommes nous-mêmes une entreprise locale. Nous travaillons en français et en anglais avec des boutiques, restaurants, salons et studios au Canada, aux États-Unis et ailleurs.",
