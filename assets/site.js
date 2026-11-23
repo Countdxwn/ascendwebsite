@@ -95,6 +95,43 @@
     items.forEach(function (el) { el.classList.add("in"); });
   }
 
+  // ---- contact form -> JARVIS (/lead) ----
+  var form = document.getElementById("lead-form");
+  if (form) {
+    var openedAt = Date.now();
+    var msg = form.querySelector(".form-msg");
+    function say(key, isError) {
+      msg.textContent = (dict[lang] || dict.en || {})[key] || "";
+      msg.classList.toggle("err", !!isError);
+    }
+    form.addEventListener("submit", function (ev) {
+      ev.preventDefault();
+      if (form.classList.contains("sending")) return;
+      var f = form.elements;
+      var name = f.name.value.trim(), email = f.email.value.trim(), phone = f.phone.value.trim();
+      var bad = [];
+      if (!name) bad.push(f.name);
+      if (!email && !phone) bad.push(f.email, f.phone);
+      if (email && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) bad.push(f.email);
+      form.querySelectorAll(".invalid").forEach(function (el) { el.classList.remove("invalid"); });
+      bad.forEach(function (el) { el.classList.add("invalid"); });
+      if (bad.length || !f.consent.checked) { say("fm_err_fields", true); return; }
+      f.t.value = String(Date.now() - openedAt);
+      f.lang.value = lang;
+      var body = new URLSearchParams(new FormData(form));
+      if (f.consent.checked) body.set("consent", "on");
+      form.classList.add("sending");
+      say("", false);
+      fetch(window.LEAD_URL || form.action, { method: "POST", body: body })
+        .then(function (r) {
+          if (r.ok) { form.classList.add("done"); say("fm_ok", false); return; }
+          say(r.status === 429 ? "fm_err_rate" : r.status === 422 ? "fm_err_fields" : "fm_err_net", true);
+        })
+        .catch(function () { say("fm_err_net", true); })
+        .then(function () { form.classList.remove("sending"); });
+    });
+  }
+
   var year = document.getElementById("year");
   if (year) year.textContent = new Date().getFullYear();
 })();

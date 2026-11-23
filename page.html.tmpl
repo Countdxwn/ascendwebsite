@@ -47,7 +47,7 @@ d.setAttribute("data-theme",t==="light"?"light":"dark");if(l==="fr"){d.classList
       <h1 class="reveal" style="--d:.08s"><span data-i18n="h1a">$h1a</span> <span class="gradient" data-i18n="h1b">$h1b</span></h1>
       <p class="lead reveal" style="--d:.16s" data-i18n="lead">$lead</p>
       <div class="cta reveal" style="--d:.24s">
-        <a class="btn primary" href="tel:$phone">$i_phone<span data-i18n="cta1">$cta1</span></a>
+        <a class="btn primary" href="#contact">$i_image<span data-i18n="cta1">$cta1</span></a>
         <a class="btn ghost" href="#pricing" data-i18n="cta2">$cta2</a>
       </div>
       <div class="trust reveal" style="--d:.32s">
@@ -156,14 +156,36 @@ d.setAttribute("data-theme",t==="light"?"light":"dark");if(l==="fr"){d.classList
 <section id="contact">
   <div class="wrap">
     <div class="contact reveal">
-      <h2 data-i18n="ct_h">$ct_h</h2>
-      <p class="sub" style="margin:0 auto" data-i18n="ct_p">$ct_p</p>
-      <div class="cta">
-        <a class="btn primary" href="tel:$phone">$i_phone<span data-i18n="ct_call">$ct_call</span> $phone_shown</a>
-        <a class="btn ghost" href="sms:$phone">$i_chat<span data-i18n="ct_text">$ct_text</span></a>
-        <a class="btn ghost" href="mailto:$email">$i_mail<span data-i18n="ct_mail">$ct_mail</span></a>
+      <div class="contact-grid">
+        <div class="contact-copy">
+          <h2 data-i18n="ct_h">$ct_h</h2>
+          <p class="sub" data-i18n="ct_p">$ct_p</p>
+          <div class="cta">
+            <a class="btn primary" href="tel:$phone">$i_phone<span data-i18n="ct_call">$ct_call</span> $phone_shown</a>
+            <a class="btn ghost" href="sms:$phone">$i_chat<span data-i18n="ct_text">$ct_text</span></a>
+            <a class="btn ghost" href="mailto:$email">$i_mail<span data-i18n="ct_mail">$ct_mail</span></a>
+          </div>
+          <p class="small" data-i18n="ct_small">$ct_small</p>
+        </div>
+        <form class="lead-form" id="lead-form" action="$lead_url" method="post" novalidate>
+          <h3 data-i18n="fm_h">$fm_h</h3>
+          <div class="row2">
+            <label><span data-i18n="fm_name">$fm_name</span> *<input name="name" autocomplete="name" maxlength="100" required></label>
+            <label><span data-i18n="fm_business">$fm_business</span><input name="business" autocomplete="organization" maxlength="150"></label>
+          </div>
+          <div class="row2">
+            <label><span data-i18n="fm_email">$fm_email</span><input name="email" type="email" autocomplete="email" maxlength="254"></label>
+            <label><span data-i18n="fm_phone">$fm_phone</span><input name="phone" type="tel" autocomplete="tel" maxlength="40"></label>
+          </div>
+          <label><span data-i18n="fm_website">$fm_website</span><input name="website" maxlength="200" placeholder="instagram.com/…"></label>
+          <label><span data-i18n="fm_message">$fm_message</span><textarea name="message" rows="4" maxlength="2000"></textarea></label>
+          <label class="hp" aria-hidden="true">Company<input name="company" tabindex="-1" autocomplete="off"></label>
+          <input type="hidden" name="t" value="0"><input type="hidden" name="lang" value="en">
+          <label class="consent"><input type="checkbox" name="consent" required><span data-i18n="fm_consent">$fm_consent</span></label>
+          <p class="form-msg" role="status" aria-live="polite"></p>
+          <button class="btn primary" type="submit"><span class="label" data-i18n="fm_send">$fm_send</span><span class="spin" aria-hidden="true"></span></button>
+        </form>
       </div>
-      <p class="small" data-i18n="ct_small">$ct_small</p>
     </div>
   </div>
 </section>
@@ -180,6 +202,7 @@ d.setAttribute("data-theme",t==="light"?"light":"dark");if(l==="fr"){d.classList
   </div>
 </footer>
 <script id="i18n" type="application/json">$i18n_json</script>
+<script>window.LEAD_URL = "$lead_url";</script>
 <script src="/assets/site.js" defer></script>
 </body>
 </html>

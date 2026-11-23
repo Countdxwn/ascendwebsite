@@ -38,7 +38,7 @@ EN = dict(
     eyebrow="Now taking new clients in Quebec &amp; beyond",
     h1a="Cinematic video ads", h1b="for local businesses.",
     lead="Scroll-stopping ads for Instagram, Facebook, TikTok and YouTube, made from your own photos. We make it first — <strong>you pay only if you love it.</strong>",
-    cta1="Call or text us", cta2="See pricing",
+    cta1="Get your free images", cta2="See pricing",
     trust1="No upfront payment", trust2="English &amp; French", trust3="Ready for every platform",
     scene1="Fresh out of the oven.", scene1s="Bakery · 0:15", scene2="Your next look starts here.", scene2s="Salon · 0:20", scene3="Open late. Every night.", scene3s="Restaurant · 0:15",
     chip1b="Pay only if you love it", chip1s="Zero risk for you", chip2b="Free images first", chip2s="Made from your photos",
@@ -71,6 +71,13 @@ EN = dict(
     ct_call="Call", ct_text="Text us", ct_mail="Email",
     ct_small="Calls and texts are answered first by JARVIS, our AI assistant. Calls may be recorded. Reply STOP to any text to opt out.",
     privacy="Privacy policy", rights="All rights reserved.",
+    fm_h="Get your free images", fm_name="Your name", fm_business="Business name", fm_email="Email",
+    fm_phone="Phone", fm_website="Website or Instagram", fm_message="Anything we should know?",
+    fm_consent="I agree that Ascend Marketing may contact me by email, text or phone about my request. I can opt out at any time.",
+    fm_send="Send", fm_ok="Thanks! We've got your request — we'll be in touch very soon.",
+    fm_err_fields="Please add your name, an email or phone number, and tick the box.",
+    fm_err_net="Something went wrong. Please call or text us instead.",
+    fm_err_rate="Too many requests. Please try again a bit later, or call us.",
     lang_btn="FR", lang_label="Passer au français", theme_label="Switch light/dark theme", cur_label="Currency",
 )
 FR = dict(
@@ -81,7 +88,7 @@ FR = dict(
     eyebrow="Nouveaux clients au Québec et ailleurs",
     h1a="Des publicités vidéo cinématiques", h1b="pour les entreprises d'ici.",
     lead="Des pubs qui arrêtent le défilement sur Instagram, Facebook, TikTok et YouTube, créées à partir de vos propres photos. On la fait d'abord — <strong>vous payez seulement si vous l'adorez.</strong>",
-    cta1="Appelez ou textez-nous", cta2="Voir les tarifs",
+    cta1="Recevez vos images gratuites", cta2="Voir les tarifs",
     trust1="Aucun paiement à l'avance", trust2="Français et anglais", trust3="Prêt pour toutes les plateformes",
     scene1="Tout chaud, sorti du four.", scene1s="Boulangerie · 0:15", scene2="Votre nouveau look commence ici.", scene2s="Salon · 0:20", scene3="Ouvert tard. Tous les soirs.", scene3s="Restaurant · 0:15",
     chip1b="Payez seulement si vous l'adorez", chip1s="Aucun risque pour vous", chip2b="Images gratuites d'abord", chip2s="Faites à partir de vos photos",
@@ -114,6 +121,13 @@ FR = dict(
     ct_call="Appeler", ct_text="Texter", ct_mail="Courriel",
     ct_small="Les appels et textos sont d'abord traités par JARVIS, notre assistant IA. Les appels peuvent être enregistrés. Répondez STOP à un texto pour vous désabonner.",
     privacy="Politique de confidentialité", rights="Tous droits réservés.",
+    fm_h="Recevez vos images gratuites", fm_name="Votre nom", fm_business="Nom de l'entreprise", fm_email="Courriel",
+    fm_phone="Téléphone", fm_website="Site web ou Instagram", fm_message="Quelque chose à nous dire?",
+    fm_consent="J'accepte qu'Ascend Marketing me contacte par courriel, texto ou téléphone au sujet de ma demande. Je peux me désabonner en tout temps.",
+    fm_send="Envoyer", fm_ok="Merci! Nous avons bien reçu votre demande — on vous revient très bientôt.",
+    fm_err_fields="Ajoutez votre nom, un courriel ou un numéro de téléphone, et cochez la case.",
+    fm_err_net="Un problème est survenu. Appelez-nous ou textez-nous plutôt.",
+    fm_err_rate="Trop de demandes. Réessayez un peu plus tard, ou appelez-nous.",
     lang_btn="EN", lang_label="Switch to English", theme_label="Changer le thème clair/sombre", cur_label="Devise",
 )
 assert EN.keys() == FR.keys(), EN.keys() ^ FR.keys()
@@ -132,6 +146,7 @@ def build() -> None:
     values = dict(en)
     values.update({f"i_{k}": v for k, v in I.items()})
     values.update(phone=PHONE, phone_shown=PHONE_SHOWN, email=EMAIL, site=SITE,
+                  lead_url=PRIVACY_BASE + "/lead",
                   privacy_base=PRIVACY_BASE,
                   **{f"{c.lower()}_{k}": v for c, d in PRICES.items() for k, v in d.items()})
     # "</" can't appear inside the JSON <script> block.
