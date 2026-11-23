@@ -8,7 +8,7 @@ ROOT = Path(__file__).parent
 PHONE = "+18668649281"
 PHONE_SHOWN = "+1 866 864 9281"
 EMAIL = "chris@tryascendmarketing.com"
-PRIVACY_BASE = "https://jarvis-production-98b4550c.up.railway.app"
+PRIVACY_BASE = "https://go.tryascendmarketing.com"
 SITE = "https://tryascendmarketing.com"
 PRICES = {"USD": {"single": 199, "intro": 99, "launch": 499, "monthly": 699},
           "CAD": {"single": 269, "intro": 135, "launch": 675, "monthly": 945}}
