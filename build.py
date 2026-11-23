@@ -31,7 +31,7 @@ TEXT = {
         lang="en", other_href="/fr/", other_label="FR", other_name="Français", home="/",
         title="Ascend Marketing — Cinematic video ads for local businesses",
         desc="We make cinematic video ads for local businesses. We make it first — you pay only if you love it.",
-        tag="Video agency", nav_how="How it works", nav_pricing="Pricing", nav_faq="FAQ", nav_contact="Contact",
+        tag="Video agency", nav_how="How it works", nav_pricing="Pricing", nav_faq="FAQ", nav_contact="Contact", nav_about="About",
         nav_cta="Get in touch",
         eyebrow="Now taking new clients in Quebec &amp; beyond",
         h1a="Cinematic video ads", h1b="for local businesses.",
@@ -58,6 +58,11 @@ TEXT = {
         
         
         
+        about_k="Who we are", about_h="A small studio with a big-screen eye.",
+        about_p="Ascend Marketing is a Quebec-based video studio that helps local businesses look as good as the big brands. We pair a real creative eye with the latest AI video tools, so cinematic ads are no longer just for companies with film-crew budgets.",
+        v1h="Made in Quebec", v1p="We're a local business ourselves. We work in English and French with shops, restaurants, salons and studios across Canada, the US and beyond.",
+        v2h="Creative first", v2p="AI does the heavy lifting; people make the calls. Every ad is planned, reviewed and polished before you ever see it.",
+        v3h="Built on trust", v3p="That's why we make your first ad before you pay. If it doesn't make you proud of your business, you don't owe us a cent.",
         faq_k="FAQ", faq_h="Questions, answered.",
         q1="Do I really pay nothing upfront?", a1="Yes. For your first single ad, we make it first. You only pay if you love it, at the intro price. If it isn't right for you, you owe nothing.",
         q2="What do you need from me?", a2="Usually nothing to start: we work from the photos already on your website and social pages. If you want something specific, just tell us.",
@@ -73,7 +78,7 @@ TEXT = {
         lang="fr", other_href="/", other_label="EN", other_name="English", home="/fr/",
         title="Ascend Marketing — Publicités vidéo cinématiques pour entreprises locales",
         desc="Nous créons des publicités vidéo cinématiques pour les entreprises locales. On la fait d'abord — vous payez seulement si vous l'adorez.",
-        tag="Agence vidéo", nav_how="Comment ça marche", nav_pricing="Tarifs", nav_faq="FAQ", nav_contact="Contact",
+        tag="Agence vidéo", nav_how="Comment ça marche", nav_pricing="Tarifs", nav_faq="FAQ", nav_contact="Contact", nav_about="À propos",
         nav_cta="Nous joindre",
         eyebrow="Nouveaux clients au Québec et ailleurs",
         h1a="Des publicités vidéo cinématiques", h1b="pour les entreprises d'ici.",
@@ -100,6 +105,11 @@ TEXT = {
         
         
         
+        about_k="Qui sommes-nous", about_h="Un petit studio avec un regard de grand écran.",
+        about_p="Ascend Marketing est un studio vidéo québécois qui aide les entreprises locales à paraître aussi bien que les grandes marques. Nous combinons un vrai sens créatif et les meilleurs outils vidéo d'IA, pour que les pubs cinématiques ne soient plus réservées aux entreprises avec des budgets de tournage.",
+        v1h="Fait au Québec", v1p="Nous sommes nous-mêmes une entreprise locale. Nous travaillons en français et en anglais avec des boutiques, restaurants, salons et studios au Canada, aux États-Unis et ailleurs.",
+        v2h="La création d'abord", v2p="L'IA fait le gros du travail; des humains prennent les décisions. Chaque pub est planifiée, révisée et peaufinée avant que vous la voyiez.",
+        v3h="Bâti sur la confiance", v3p="C'est pourquoi on crée votre première pub avant que vous payiez. Si elle ne vous rend pas fier de votre entreprise, vous ne nous devez pas un sou.",
         faq_k="FAQ", faq_h="Vos questions, nos réponses.",
         q1="Je ne paie vraiment rien à l'avance?", a1="Oui. Pour votre première pub unique, on la fait d'abord. Vous payez seulement si vous l'adorez, au prix de lancement. Si elle ne vous convient pas, vous ne devez rien.",
         q2="De quoi avez-vous besoin de ma part?", a2="Habituellement rien pour commencer : on travaille à partir des photos déjà sur votre site web et vos réseaux sociaux. Si vous voulez quelque chose de précis, dites-le-nous.",
@@ -140,7 +150,7 @@ PAGE = Template(r"""<!doctype html>
     <a class="brand" href="$home" aria-label="Ascend Marketing">$logo<span>Ascend Marketing<small>$tag</small></span></a>
     <nav class="nav" aria-label="Main">
       <div class="links">
-        <a href="#how">$nav_how</a><a href="#pricing">$nav_pricing</a><a href="#faq">$nav_faq</a><a href="#contact">$nav_contact</a>
+        <a href="#how">$nav_how</a><a href="#pricing">$nav_pricing</a><a href="#about">$nav_about</a><a href="#faq">$nav_faq</a><a href="#contact">$nav_contact</a>
       </div>
       <a class="lang" href="$other_href" hreflang="$other_label" title="$other_name">$other_label</a>
       <a class="btn primary" href="#contact">$nav_cta</a>
@@ -235,6 +245,17 @@ PAGE = Template(r"""<!doctype html>
         <ul><li>$i_check$p3a</li><li>$i_check$p3b</li><li>$i_check$p3c</li></ul>
         <a class="btn ghost" href="#contact">$choose</a>
       </article>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="about">
+  <div class="wrap">
+    <div class="center reveal"><span class="kicker">$about_k</span><h2>$about_h</h2><p class="sub">$about_p</p></div>
+    <div class="steps about">
+      <article class="card reveal"><div class="icon">$i_spark</div><h3>$v1h</h3><p>$v1p</p></article>
+      <article class="card reveal" style="--d:.1s"><div class="icon">$i_film</div><h3>$v2h</h3><p>$v2p</p></article>
+      <article class="card reveal" style="--d:.2s"><div class="icon">$i_heart</div><h3>$v3h</h3><p>$v3p</p></article>
     </div>
   </div>
 </section>
