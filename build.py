@@ -54,15 +54,15 @@ TEXT = {
         p2h="Launch pack", p2n="3 videos", p2a="3 cinematic video ads", p2b="A consistent look across your ads", p2c="Ideal for a launch or a season",
         p3h="Monthly", p3n="4 videos every month", p3a="4 fresh ads every month", p3b="Stay visible all year", p3c="One simple monthly price",
         per_month="/mo", popular="Best value", choose="Get started",
-        team_k="Who we are", team_h="A small team, plus a very fast assistant.", team_p="Ascend Marketing is a small video agency based in Quebec, working with local businesses everywhere.",
-        chris_p="Co-founder. Handles clients, projects and the final say on every video.",
-        alex_p="Co-founder. Works with clients and makes sure every ad looks its best.",
-        jarvis_h="JARVIS", jarvis_p="Our AI assistant. Answers calls, texts and emails day and night, and passes anything important straight to Chris and Alex.",
+        
+        
+        
+        
         faq_k="FAQ", faq_h="Questions, answered.",
         q1="Do I really pay nothing upfront?", a1="Yes. For your first single ad, we make it first. You only pay if you love it, at the intro price. If it isn't right for you, you owe nothing.",
         q2="What do you need from me?", a2="Usually nothing to start: we work from the photos already on your website and social pages. If you want something specific, just tell us.",
         q3="Where can I use the videos?", a3="Anywhere you advertise: Instagram, Facebook, TikTok, YouTube, your website, even a screen in your shop. We deliver the sizes you need.",
-        q4="Who am I talking to when I call or text?", a4="JARVIS, our AI assistant, answers first so you're never left waiting, and Chris or Alex follow up personally on anything that matters.",
+        q4="Who am I talking to when I call or text?", a4="JARVIS, our AI assistant, answers first so you're never left waiting, and our team follows up personally on anything that matters.",
         q5="Do you work outside Quebec?", a5="Yes. We're based in Quebec and work with local businesses across Canada, the US and beyond, in English or French.",
         ct_h="Let's make your business look cinematic.", ct_p="Call, text or email us. We'll start with free images made from your own photos.",
         ct_call="Call", ct_text="Text us", ct_mail="Email",
@@ -96,15 +96,15 @@ TEXT = {
         p2h="Forfait lancement", p2n="3 vidéos", p2a="3 pubs vidéo cinématiques", p2b="Un style cohérent d'une pub à l'autre", p2c="Idéal pour un lancement ou une saison",
         p3h="Mensuel", p3n="4 vidéos chaque mois", p3a="4 nouvelles pubs chaque mois", p3b="Restez visible toute l'année", p3c="Un prix mensuel simple",
         per_month="/mois", popular="Meilleure valeur", choose="Commencer",
-        team_k="Qui sommes-nous", team_h="Une petite équipe, et un assistant très rapide.", team_p="Ascend Marketing est une petite agence vidéo du Québec qui travaille avec des entreprises locales partout.",
-        chris_p="Cofondateur. S'occupe des clients, des projets et du dernier mot sur chaque vidéo.",
-        alex_p="Cofondateur. Travaille avec les clients et s'assure que chaque pub est à son meilleur.",
-        jarvis_h="JARVIS", jarvis_p="Notre assistant IA. Il répond aux appels, textos et courriels jour et nuit, et transmet tout ce qui est important directement à Chris et Alex.",
+        
+        
+        
+        
         faq_k="FAQ", faq_h="Vos questions, nos réponses.",
         q1="Je ne paie vraiment rien à l'avance?", a1="Oui. Pour votre première pub unique, on la fait d'abord. Vous payez seulement si vous l'adorez, au prix de lancement. Si elle ne vous convient pas, vous ne devez rien.",
         q2="De quoi avez-vous besoin de ma part?", a2="Habituellement rien pour commencer : on travaille à partir des photos déjà sur votre site web et vos réseaux sociaux. Si vous voulez quelque chose de précis, dites-le-nous.",
         q3="Où puis-je utiliser les vidéos?", a3="Partout où vous faites de la publicité : Instagram, Facebook, TikTok, YouTube, votre site web, même un écran en boutique. On vous livre les formats dont vous avez besoin.",
-        q4="À qui je parle quand j'appelle ou que je texte?", a4="JARVIS, notre assistant IA, répond en premier pour que vous n'attendiez jamais, et Chris ou Alex font un suivi personnel pour tout ce qui compte.",
+        q4="À qui je parle quand j'appelle ou que je texte?", a4="JARVIS, notre assistant IA, répond en premier pour que vous n'attendiez jamais, et notre équipe fait un suivi personnel pour tout ce qui compte.",
         q5="Travaillez-vous à l'extérieur du Québec?", a5="Oui. Nous sommes basés au Québec et travaillons avec des entreprises locales au Canada, aux États-Unis et ailleurs, en français ou en anglais.",
         ct_h="Donnons à votre entreprise une allure de cinéma.", ct_p="Appelez, textez ou écrivez-nous. On commence par des images gratuites faites à partir de vos photos.",
         ct_call="Appeler", ct_text="Texter", ct_mail="Courriel",
@@ -235,17 +235,6 @@ PAGE = Template(r"""<!doctype html>
         <ul><li>$i_check$p3a</li><li>$i_check$p3b</li><li>$i_check$p3c</li></ul>
         <a class="btn ghost" href="#contact">$choose</a>
       </article>
-    </div>
-  </div>
-</section>
-
-<section class="band">
-  <div class="wrap">
-    <div class="center reveal"><span class="kicker">$team_k</span><h2>$team_h</h2><p class="sub">$team_p</p></div>
-    <div class="team">
-      <article class="card reveal"><div class="avatar">C</div><h3>Chris Blanchet</h3><p>$chris_p</p></article>
-      <article class="card reveal" style="--d:.1s"><div class="avatar">A</div><h3>Alex Durocher</h3><p>$alex_p</p></article>
-      <article class="card reveal" style="--d:.2s"><div class="avatar ai"><span>$i_bolt</span></div><h3>$jarvis_h</h3><p>$jarvis_p</p></article>
     </div>
   </div>
 </section>
