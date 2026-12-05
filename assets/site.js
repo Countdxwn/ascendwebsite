@@ -48,8 +48,10 @@
       var v = t[el.getAttribute("data-i18n-label")];
       if (v != null) el.setAttribute("aria-label", v);
     });
-    var privacy = document.getElementById("privacy");
-    if (privacy) privacy.href = privacy.getAttribute("data-" + l);
+    ["privacy", "terms"].forEach(function (id) {
+      var a = document.getElementById(id);
+      if (a) a.href = a.getAttribute("data-" + l);
+    });
     applyCurrency(currency);  // translated notes contain fresh price spans
   }
   function switchLang(l) {
@@ -116,16 +118,22 @@
       form.querySelectorAll(".invalid").forEach(function (el) { el.classList.remove("invalid"); });
       bad.forEach(function (el) { el.classList.add("invalid"); });
       if (bad.length || !f.consent.checked) { say("fm_err_fields", true); return; }
+      if (!email && !f.sms_consent.checked) { say("fm_err_sms", true); return; }
       f.t.value = String(Date.now() - openedAt);
       f.lang.value = lang;
       var body = new URLSearchParams(new FormData(form));
       if (f.consent.checked) body.set("consent", "on");
+      if (f.sms_consent.checked) body.set("sms_consent", "on");
       form.classList.add("sending");
       say("", false);
       fetch(window.LEAD_URL || form.action, { method: "POST", body: body })
         .then(function (r) {
           if (r.ok) { form.classList.add("done"); say("fm_ok", false); return; }
-          say(r.status === 429 ? "fm_err_rate" : r.status === 422 ? "fm_err_fields" : "fm_err_net", true);
+          if (r.status !== 422) { say(r.status === 429 ? "fm_err_rate" : "fm_err_net", true); return; }
+          return r.json().then(function (j) {
+            var only = j && j.fields && j.fields.length === 1 && j.fields[0] === "sms_consent";
+            say(only ? "fm_err_sms" : "fm_err_fields", true);
+          }, function () { say("fm_err_fields", true); });
         })
         .catch(function () { say("fm_err_net", true); })
         .then(function () { form.classList.remove("sending"); });

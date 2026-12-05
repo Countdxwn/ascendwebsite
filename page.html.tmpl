@@ -190,6 +190,7 @@ d.setAttribute("data-theme",t==="light"?"light":"dark");if(l==="fr"){d.classList
           <label class="hp" aria-hidden="true">Company<input name="company" tabindex="-1" autocomplete="off"></label>
           <input type="hidden" name="t" value="0"><input type="hidden" name="lang" value="en">
           <label class="consent"><input type="checkbox" name="consent" required><span data-i18n="fm_consent">$fm_consent</span></label>
+          <label class="consent"><input type="checkbox" name="sms_consent"><span data-i18n="fm_sms">$fm_sms</span></label>
           <p class="form-msg" role="status" aria-live="polite"></p>
           <button class="btn primary" type="submit"><span class="label" data-i18n="fm_send">$fm_send</span><span class="spin" aria-hidden="true"></span></button>
         </form>
@@ -206,6 +207,7 @@ d.setAttribute("data-theme",t==="light"?"light":"dark");if(l==="fr"){d.classList
       <a href="tel:$phone">$phone_shown</a>
       <a href="mailto:$email">$email</a>
       <a id="privacy" href="$privacy_base/privacy" data-en="$privacy_base/privacy" data-fr="$privacy_base/confidentialite" data-i18n="privacy">$privacy</a>
+      <a id="terms" href="$privacy_base/terms" data-en="$privacy_base/terms" data-fr="$privacy_base/conditions" data-i18n="terms">$terms</a>
     </nav>
   </div>
 </footer>
