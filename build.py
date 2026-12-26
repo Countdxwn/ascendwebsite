@@ -2,6 +2,7 @@
 Run:  python build.py   (edit EN / FR / PRICE below, then rebuild).
 The mountain is our own 3D render (assets/peak-*.webp). The websites in examples/ were designed
 by JARVIS for businesses we invented."""
+import hashlib
 import json
 from pathlib import Path
 from string import Template
@@ -236,6 +237,11 @@ def _picks(en: dict) -> str:
                    for n, (k, _) in enumerate(EXAMPLES))
 
 
+def _version(name: str) -> str:
+    """Changes with the file, so a browser never pairs a new page with an old saved style."""
+    return hashlib.sha256((ROOT / "assets" / name).read_bytes().replace(b"\r\n", b"\n")).hexdigest()[:8]
+
+
 def _prices(d: dict) -> dict:
     return {k: v.replace("@SITE@", str(PRICE["site"])).replace("@MONTHLY@", str(PRICE["monthly"]))
             for k, v in d.items()}
@@ -247,7 +253,8 @@ def build() -> None:
     values.update({f"i_{k}": v for k, v in I.items()})
     values.update(phone=PHONE, phone_shown=PHONE_SHOWN, email=EMAIL, site=SITE,
                   lead_url=PRIVACY_BASE + "/lead", privacy_base=PRIVACY_BASE,
-                  screens=_screens(), picks=_picks(en))
+                  screens=_screens(), picks=_picks(en),
+                  v_css=_version("style.css"), v_js=_version("site.js"))
     # "</" can't appear inside the JSON <script> block.
     values["i18n_json"] = json.dumps({"en": en, "fr": fr}, ensure_ascii=False).replace("</", "<\\/")
     (ROOT / "index.html").write_text(Template(PAGE).substitute(values), encoding="utf-8", newline="\n")
