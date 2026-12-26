@@ -1,34 +1,8 @@
 (function () {
   var root = document.documentElement;
-  root.classList.remove("no-js");
   var dict = {};
   try { dict = JSON.parse(document.getElementById("i18n").textContent); } catch (e) {}
   function store(key, value) { try { localStorage.setItem(key, value); } catch (e) {} }
-
-  // ---- currency (USD / CAD) ----
-  var currency = "USD";
-  var plans = document.querySelector(".plans");
-  function applyCurrency(cur) {
-    currency = cur;
-    document.querySelectorAll("[data-currency]").forEach(function (b) {
-      b.setAttribute("aria-pressed", String(b.dataset.currency === cur));
-    });
-    document.querySelectorAll("[data-amount]").forEach(function (el) {
-      el.textContent = el.getAttribute("data-" + cur.toLowerCase());
-    });
-    document.querySelectorAll(".cur").forEach(function (el) { el.textContent = cur; });
-  }
-  function setCurrency(cur, animate) {
-    if (!animate || !plans) { applyCurrency(cur); return; }
-    plans.classList.add("swap");
-    setTimeout(function () { applyCurrency(cur); plans.classList.remove("swap"); }, 180);
-  }
-  document.querySelectorAll("[data-currency]").forEach(function (b) {
-    b.addEventListener("click", function () {
-      setCurrency(b.dataset.currency, true);
-      store("currency", b.dataset.currency);
-    });
-  });
 
   // ---- language (EN / FR) on one page ----
   var lang = "en";
@@ -52,50 +26,72 @@
       var a = document.getElementById(id);
       if (a) a.href = a.getAttribute("data-" + l);
     });
-    applyCurrency(currency);  // translated notes contain fresh price spans
-  }
-  function switchLang(l) {
-    root.classList.add("lang-switching");
-    setTimeout(function () { applyLang(l); root.classList.remove("lang-switching"); }, 180);
-    store("lang", l);
+    document.querySelectorAll("[data-i18n-ph]").forEach(function (el) {
+      var v = t[el.getAttribute("data-i18n-ph")];
+      if (v != null) el.setAttribute("placeholder", v);
+    });
   }
   document.getElementById("lang-toggle").addEventListener("click", function () {
-    switchLang(lang === "en" ? "fr" : "en");
+    var l = lang === "en" ? "fr" : "en";
+    applyLang(l);
+    store("lang", l);
   });
+  if (root.getAttribute("data-want-lang") === "fr") applyLang("fr");
+  root.classList.remove("wait");
 
-  // ---- theme (dark by default) ----
-  document.getElementById("theme-toggle").addEventListener("click", function () {
-    var next = root.getAttribute("data-theme") === "light" ? "dark" : "light";
-    root.setAttribute("data-theme", next);
-    store("theme", next);
-  });
-
-  // ---- initial state ----
-  var savedCur = null;
-  try { savedCur = localStorage.getItem("currency"); } catch (e) {}
-  var startLang = root.getAttribute("data-want-lang") === "fr" ? "fr" : "en";
-  currency = savedCur === "USD" || savedCur === "CAD" ? savedCur : (startLang === "fr" ? "CAD" : "USD");
-  if (startLang === "fr") applyLang("fr"); else applyCurrency(currency);
-  root.classList.remove("lang-switching");
-
-  // ---- header glass on scroll ----
-  var top = document.querySelector(".top");
-  function onScroll() { top.classList.toggle("scrolled", window.scrollY > 10); }
-  window.addEventListener("scroll", onScroll, { passive: true });
-  onScroll();
-
-  // ---- reveal on scroll ----
-  var items = document.querySelectorAll(".reveal");
-  if ("IntersectionObserver" in window) {
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (e) {
-        if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
-      });
-    }, { threshold: 0.12, rootMargin: "0px 0px -40px 0px" });
-    items.forEach(function (el) { io.observe(el); });
-  } else {
-    items.forEach(function (el) { el.classList.add("in"); });
+  // ---- pick a business: the page takes its colours and shows its website ----
+  var picks = [].slice.call(document.querySelectorAll("[data-pick]"));
+  var hero = document.querySelector(".hero");
+  var full = document.getElementById("ex-full");
+  function fetchPictures() {
+    document.querySelectorAll(".stack img[data-src]").forEach(function (im) {
+      im.src = im.getAttribute("data-src");
+      im.removeAttribute("data-src");
+    });
   }
+  function show(ex) {
+    fetchPictures();
+    root.setAttribute("data-ex", ex);
+    picks.forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.pick === ex)); });
+    document.querySelectorAll(".stack img").forEach(function (im) {
+      im.classList.toggle("on", im.dataset.for === ex);
+    });
+    document.getElementById("ex-name").textContent = window.EXAMPLES[ex];
+    document.getElementById("ex-open").href = "/examples/" + ex + "/";
+    full.src = "/assets/ex/" + ex + "-full.webp";
+    full.parentNode.scrollTop = 0;
+    var meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.content = getComputedStyle(root).getPropertyValue("--c").trim();
+  }
+  // Until the visitor touches something, each example shows once, then the first one stays.
+  var turn = 0, timer = null;
+  function stop() { clearInterval(timer); timer = null; }
+  picks.forEach(function (b) {
+    b.addEventListener("click", function () { stop(); show(b.dataset.pick); });
+  });
+  window.addEventListener("load", function () {
+    setTimeout(fetchPictures, 300);
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    timer = setInterval(function () {
+      if (window.scrollY > hero.offsetHeight * 0.4 || document.hidden) return;
+      turn += 1;
+      show(picks[turn % picks.length].dataset.pick);
+      if (turn >= picks.length) stop();
+    }, 3800);
+    ["pointerdown", "keydown", "wheel", "touchstart"].forEach(function (ev) {
+      window.addEventListener(ev, stop, { passive: true, once: true });
+    });
+  });
+
+  // ---- business name typed at the top -> carried into the form ----
+  document.getElementById("start-form").addEventListener("submit", function (ev) {
+    ev.preventDefault();
+    var f = document.getElementById("lead-form");
+    var typed = document.getElementById("start-name").value.trim();
+    if (typed) f.elements.business.value = typed;
+    document.getElementById("contact").scrollIntoView();
+    f.elements.name.focus({ preventScroll: true });
+  });
 
   // ---- contact form -> JARVIS (/lead) ----
   var form = document.getElementById("lead-form");

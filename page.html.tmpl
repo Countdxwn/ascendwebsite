@@ -1,201 +1,156 @@
 <!doctype html>
-<html lang="en" class="no-js" data-theme="dark">
+<html lang="en" data-ex="zita">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script>
-// Before paint: theme (dark unless the visitor chose light) and language (saved choice, else the browser's).
-(function(){var d=document.documentElement,t="dark",l="en";
-try{t=localStorage.getItem("theme")||"dark";l=localStorage.getItem("lang")||((navigator.language||"").toLowerCase().indexOf("fr")===0?"fr":"en");}catch(e){}
-d.setAttribute("data-theme",t==="light"?"light":"dark");if(l==="fr"){d.classList.add("lang-switching");d.setAttribute("data-want-lang","fr");}})();
+// Before paint: language (?lang=, saved choice, else the browser's).
+(function(){var d=document.documentElement,l="en";
+try{var q=/[?&]lang=(fr|en)/.exec(location.search);l=(q&&q[1])||localStorage.getItem("lang")||((navigator.language||"").toLowerCase().indexOf("fr")===0?"fr":"en");}catch(e){}
+if(l==="fr"){d.classList.add("wait");d.setAttribute("data-want-lang","fr");}})();
 </script>
 <title>$title</title>
 <meta name="description" content="$desc">
-<meta name="theme-color" content="#070a14">
+<meta name="theme-color" content="#bf1f1e">
 <link rel="canonical" href="$site/">
 <meta property="og:title" content="$title">
 <meta property="og:description" content="$desc">
 <meta property="og:type" content="website">
 <meta property="og:url" content="$site/">
+<meta property="og:image" content="$site/assets/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Sofia+Sans+Condensed:wght@800&display=swap">
 <link rel="stylesheet" href="/assets/style.css">
+<style>$colours</style>
 </head>
 <body>
-<header class="top">
-  <div class="wrap">
-    <a class="brand" href="/" aria-label="Ascend Marketing">$i_logo<span>Ascend Marketing<small data-i18n="tag">$tag</small></span></a>
-    <nav class="nav" aria-label="Main">
-      <div class="links">
-        <a href="#how" data-i18n="nav_how">$nav_how</a><a href="#pricing" data-i18n="nav_pricing">$nav_pricing</a><a href="#about" data-i18n="nav_about">$nav_about</a><a href="#faq" data-i18n="nav_faq">$nav_faq</a><a href="#contact" data-i18n="nav_contact">$nav_contact</a>
-      </div>
-      <button type="button" class="tgl" id="lang-toggle" aria-label="$lang_label" data-i18n-label="lang_label"><span data-i18n="lang_btn">$lang_btn</span></button>
-      <button type="button" class="tgl" id="theme-toggle" aria-label="$theme_label" data-i18n-label="theme_label">$i_moon$i_sun</button>
-      <a class="btn primary" href="#contact" data-i18n="nav_cta">$nav_cta</a>
-    </nav>
-  </div>
+<header class="field">
+  <a class="brand" href="/">$i_logo<span>Ascend Marketing</span></a>
+  <nav aria-label="Main">
+    <a href="#examples" data-i18n="nav_ex">$nav_ex</a><a href="#how" data-i18n="nav_how">$nav_how</a><a href="#pricing" data-i18n="nav_pricing">$nav_pricing</a><a href="#faq" data-i18n="nav_faq">$nav_faq</a>
+  </nav>
+  <button type="button" id="lang-toggle" aria-label="$lang_label" data-i18n-label="lang_label"><span data-i18n="lang_btn">$lang_btn</span></button>
+  <a class="btn" href="#contact" data-i18n="nav_cta">$nav_cta</a>
 </header>
 
 <main>
-<section class="hero">
-  <div class="glow g1"></div><div class="glow g2"></div><div class="glow g3"></div>
-  <div class="wrap hero-grid">
-    <div>
-      <span class="eyebrow reveal"><i></i><span data-i18n="eyebrow">$eyebrow</span></span>
-      <h1 class="reveal" style="--d:.08s"><span data-i18n="h1a">$h1a</span> <span class="gradient" data-i18n="h1b">$h1b</span></h1>
-      <p class="lead reveal" style="--d:.16s" data-i18n="lead">$lead</p>
-      <div class="cta reveal" style="--d:.24s">
-        <a class="btn primary" href="#contact">$i_eye<span data-i18n="cta1">$cta1</span></a>
-        <a class="btn ghost" href="#pricing" data-i18n="cta2">$cta2</a>
-      </div>
-      <div class="trust reveal" style="--d:.32s">
-        <span>$i_check<span data-i18n="trust1">$trust1</span></span><span>$i_check<span data-i18n="trust2">$trust2</span></span><span>$i_check<span data-i18n="trust3">$trust3</span></span>
-      </div>
-    </div>
-    <div class="reveal" style="--d:.2s">
-      <div class="player">
-        <div class="bar" aria-hidden="true"><i></i><i></i><i></i><span data-i18n="url">$url</span></div>
-        <div class="screen" aria-hidden="true">
-          <div class="scene site s1"><span class="menu"><i></i><i></i><i></i></span><b data-i18n="scene1">$scene1</b><em data-i18n="scene1s">$scene1s</em><span class="tiles"><i></i><i></i><i></i></span></div>
-          <div class="scene site s2"><span class="menu"><i></i><i></i><i></i></span><b data-i18n="scene2">$scene2</b><em data-i18n="scene2s">$scene2s</em><span class="tiles"><i></i><i></i><i></i></span></div>
-          <div class="scene site s3"><span class="menu"><i></i><i></i><i></i></span><b data-i18n="scene3">$scene3</b><em data-i18n="scene3s">$scene3s</em><span class="tiles"><i></i><i></i><i></i></span></div>
-        </div>
-        <div class="chip a"><span class="dot">$i_heart</span><span><b data-i18n="chip1b">$chip1b</b><span data-i18n="chip1s">$chip1s</span></span></div>
-        <div class="chip b"><span class="dot">$i_eye</span><span><b data-i18n="chip2b">$chip2b</b><span data-i18n="chip2s">$chip2s</span></span></div>
-      </div>
-    </div>
+<section class="hero field">
+  <div class="say">
+    <h1 data-i18n="h1">$h1</h1>
+    <p data-i18n="lead">$lead</p>
+    <form class="start" id="start-form">
+      <label class="sr" for="start-name" data-i18n="hf_label">$hf_label</label>
+      <input id="start-name" maxlength="150" autocomplete="organization" placeholder="$hf_label" data-i18n-ph="hf_label">
+      <button class="btn" type="submit" data-i18n="cta">$cta</button>
+    </form>
+  </div>
+  <div class="show">
+    <div class="browser"><div class="bar" aria-hidden="true"><i></i><i></i><i></i></div><div class="stack">$desktops</div></div>
+    <div class="phone"><div class="stack">$phones</div></div>
+  </div>
+  <p class="cap"><span><b id="ex-name">Pizzéria Tante Zita</b> · <span data-i18n="cap">$cap</span></span> <a id="ex-open" href="/examples/zita/"><span data-i18n="open">$open</span>$i_out</a></p>
+  <div class="tabs" role="group" aria-label="$pick" data-i18n-label="pick">$tabs</div>
+</section>
+
+<section class="band head" id="examples">
+  <h2 data-i18n="ex_h">$ex_h</h2>
+  <p data-i18n="ex_p">$ex_p</p>
+</section>
+<div class="stripes">$stripes</div>
+
+<section class="band what">
+  <div>
+    <h2 data-i18n="what_h">$what_h</h2>
+    <p class="big" data-i18n="what_p">$what_p</p>
+    <dl>
+      <div><dt data-i18n="w1h">$w1h</dt><dd data-i18n="w1p">$w1p</dd></div>
+      <div><dt data-i18n="w2h">$w2h</dt><dd data-i18n="w2p">$w2p</dd></div>
+      <div><dt data-i18n="w3h">$w3h</dt><dd data-i18n="w3p">$w3p</dd></div>
+      <div><dt data-i18n="w4h">$w4h</dt><dd data-i18n="w4p">$w4p</dd></div>
+      <div><dt data-i18n="w5h">$w5h</dt><dd data-i18n="w5p">$w5p</dd></div>
+    </dl>
+  </div>
+  <div class="long"><img src="/assets/ex/zita-full.webp" id="ex-full" width="900" height="2500" loading="lazy" alt=""></div>
+</section>
+
+<section class="band how" id="how">
+  <div class="head"><h2 data-i18n="how_h">$how_h</h2><p data-i18n="how_p">$how_p</p></div>
+  <ol>
+    <li><div class="pic a" aria-hidden="true"><span class="typed">Salon Mèche Douce<i></i></span></div><h3 data-i18n="s1h">$s1h</h3><p data-i18n="s1p">$s1p</p></li>
+    <li><div class="pic b" aria-hidden="true"><div class="phone"><img src="/assets/ex/meche-m.webp" width="780" height="1688" loading="lazy" alt=""></div><span class="note">$i_mail<span data-i18n="s2msg">$s2msg</span></span></div><h3 data-i18n="s2h">$s2h</h3><p data-i18n="s2p">$s2p</p></li>
+    <li><div class="pic c" aria-hidden="true"><div class="browser"><div class="bar"><i></i><i></i><i></i><span>$i_lock salonmechedouce.ca</span></div><img src="/assets/ex/meche-d.webp" width="1600" height="1000" loading="lazy" alt=""></div></div><h3 data-i18n="s3h">$s3h</h3><p data-i18n="s3p">$s3p</p></li>
+  </ol>
+</section>
+
+<section class="band price" id="pricing">
+  <h2 data-i18n="pr_h">$pr_h</h2>
+  <div class="nums">
+    <div><strong data-i18n="pr0">$pr0</strong><h3 data-i18n="pr0h">$pr0h</h3><p data-i18n="pr0p">$pr0p</p></div>
+    <div><strong data-i18n="pr1">$pr1</strong><h3 data-i18n="pr1h">$pr1h</h3><p data-i18n="pr1p">$pr1p</p></div>
+    <div><strong data-i18n="pr2">$pr2</strong><h3 data-i18n="pr2h">$pr2h</h3><p data-i18n="pr2p">$pr2p</p></div>
+  </div>
+  <p class="foot"><a class="btn" href="#contact" data-i18n="cta">$cta</a> <span data-i18n="pr_note">$pr_note</span></p>
+</section>
+
+<section class="band ask" id="faq">
+  <div><h2 data-i18n="about_h">$about_h</h2><p class="big" data-i18n="about_p">$about_p</p></div>
+  <div>
+    <h2 data-i18n="faq_h">$faq_h</h2>
+    <details open><summary data-i18n="q1">$q1</summary><p data-i18n="a1">$a1</p></details>
+    <details><summary data-i18n="q2">$q2</summary><p data-i18n="a2">$a2</p></details>
+    <details><summary data-i18n="q3">$q3</summary><p data-i18n="a3">$a3</p></details>
+    <details><summary data-i18n="q4">$q4</summary><p data-i18n="a4">$a4</p></details>
+    <details><summary data-i18n="q5">$q5</summary><p data-i18n="a5">$a5</p></details>
   </div>
 </section>
 
-<section id="how">
-  <div class="wrap">
-    <div class="center reveal"><span class="kicker" data-i18n="how_k">$how_k</span><h2 data-i18n="how_h">$how_h</h2><p class="sub" data-i18n="how_p">$how_p</p></div>
-    <div class="steps">
-      <article class="card step reveal"><div class="icon">$i_pen</div><h3 data-i18n="s1h">$s1h</h3><p data-i18n="s1p">$s1p</p></article>
-      <article class="card step reveal" style="--d:.1s"><div class="icon">$i_eye</div><h3 data-i18n="s2h">$s2h</h3><p data-i18n="s2p">$s2p</p></article>
-      <article class="card step reveal" style="--d:.2s"><div class="icon">$i_globe</div><h3 data-i18n="s3h">$s3h</h3><p data-i18n="s3p">$s3p</p></article>
-    </div>
+<section class="band contact field" id="contact">
+  <div>
+    <h2 data-i18n="ct_h">$ct_h</h2>
+    <p class="big" data-i18n="ct_p">$ct_p</p>
+    <p class="reach">
+      <a href="tel:$phone">$i_phone<span><span data-i18n="ct_call">$ct_call</span> $phone_shown</span></a>
+      <a href="sms:$phone">$i_chat<span data-i18n="ct_text">$ct_text</span></a>
+      <a href="mailto:$email">$i_mail<span>$email</span></a>
+    </p>
+    <p class="small" data-i18n="ct_small">$ct_small</p>
   </div>
-</section>
-
-<section class="band">
-  <div class="wrap split">
-    <div class="reveal">
-      <span class="kicker" data-i18n="what_k">$what_k</span><h2 data-i18n="what_h">$what_h</h2><p class="sub" data-i18n="what_p">$what_p</p>
-      <ul class="list"><li>$i_check<span data-i18n="w1">$w1</span></li><li>$i_check<span data-i18n="w2">$w2</span></li><li>$i_check<span data-i18n="w3">$w3</span></li><li>$i_check<span data-i18n="w4">$w4</span></li></ul>
+  <form class="lead-form" id="lead-form" action="$lead_url" method="post" novalidate>
+    <h3 data-i18n="fm_h">$fm_h</h3>
+    <div class="row2">
+      <label><span data-i18n="fm_name">$fm_name</span> *<input name="name" autocomplete="name" maxlength="100" required></label>
+      <label><span data-i18n="fm_business">$fm_business</span><input name="business" autocomplete="organization" maxlength="150"></label>
     </div>
-    <div class="formats reveal" style="--d:.15s" aria-hidden="true">
-      <div class="fmt site f916"><span class="menu"><i></i><i></i><i></i></span><span class="lines"><i></i><i></i></span><span class="tiles"><i></i><i></i><i></i></span><span data-i18n="f1">$f1</span></div>
-      <div class="fmt site f11"><span class="menu"><i></i><i></i><i></i></span><span class="lines"><i></i><i></i></span><span class="tiles"><i></i><i></i><i></i></span><span data-i18n="f2">$f2</span></div>
-      <div class="fmt site f169"><span class="menu"><i></i><i></i><i></i></span><span class="lines"><i></i><i></i></span><span class="tiles"><i></i><i></i><i></i></span><span data-i18n="f3">$f3</span></div>
+    <div class="row2">
+      <label><span data-i18n="fm_email">$fm_email</span><input name="email" type="email" autocomplete="email" maxlength="254"></label>
+      <label><span data-i18n="fm_phone">$fm_phone</span><input name="phone" type="tel" autocomplete="tel" maxlength="40"></label>
     </div>
-  </div>
-</section>
-
-<section id="pricing">
-  <div class="wrap center">
-    <div class="reveal"><span class="kicker" data-i18n="pr_k">$pr_k</span><h2 data-i18n="pr_h">$pr_h</h2><p class="sub" data-i18n="pr_p">$pr_p</p>
-      <div class="toggle" role="group" aria-label="$cur_label" data-i18n-label="cur_label">
-        <button type="button" data-currency="USD" aria-pressed="true">USD</button>
-        <button type="button" data-currency="CAD" aria-pressed="false">CAD</button>
-      </div>
-    </div>
-    <div class="plans">
-      <article class="card plan reveal">
-        <h3 data-i18n="p1h">$p1h</h3>
-        <div class="price"><span class="pre">$$</span>0<span class="post">&nbsp;$$</span></div>
-        <div class="note" data-i18n="p1n">$p1n</div>
-        <ul><li>$i_check<span data-i18n="p1a">$p1a</span></li><li>$i_check<span data-i18n="p1b">$p1b</span></li><li>$i_check<span data-i18n="p1c">$p1c</span></li></ul>
-        <a class="btn primary" href="#contact" data-i18n="choose">$choose</a>
-      </article>
-      <article class="card plan featured reveal" style="--d:.1s">
-        <h3 data-i18n="p2h">$p2h</h3>
-        <div class="price"><span class="pre">$$</span><span data-amount data-usd="$usd_site" data-cad="$cad_site">$usd_site</span><span class="post">&nbsp;$$</span><span class="cur">USD</span> <small data-i18n="one_time">$one_time</small></div>
-        <div class="note" data-i18n="p2n">$p2n</div>
-        <ul><li>$i_check<span data-i18n="p2a">$p2a</span></li><li>$i_check<span data-i18n="p2b">$p2b</span></li><li>$i_check<span data-i18n="p2c">$p2c</span></li><li>$i_check<span data-i18n="p2d">$p2d</span></li></ul>
-      </article>
-    </div>
-  </div>
-</section>
-
-<section class="band" id="about">
-  <div class="wrap">
-    <div class="center reveal"><span class="kicker" data-i18n="about_k">$about_k</span><h2 data-i18n="about_h">$about_h</h2><p class="sub" data-i18n="about_p">$about_p</p></div>
-    <div class="steps">
-      <article class="card reveal"><div class="icon">$i_pin</div><h3 data-i18n="v1h">$v1h</h3><p data-i18n="v1p">$v1p</p></article>
-      <article class="card reveal" style="--d:.1s"><div class="icon">$i_wrench</div><h3 data-i18n="v2h">$v2h</h3><p data-i18n="v2p">$v2p</p></article>
-      <article class="card reveal" style="--d:.2s"><div class="icon">$i_heart</div><h3 data-i18n="v3h">$v3h</h3><p data-i18n="v3p">$v3p</p></article>
-    </div>
-  </div>
-</section>
-
-<section id="faq">
-  <div class="wrap">
-    <div class="center reveal"><span class="kicker" data-i18n="faq_k">$faq_k</span><h2 data-i18n="faq_h">$faq_h</h2></div>
-    <div class="faq">
-      <details class="reveal"><summary data-i18n="q1">$q1</summary><p data-i18n="a1">$a1</p></details>
-      <details class="reveal"><summary data-i18n="q2">$q2</summary><p data-i18n="a2">$a2</p></details>
-      <details class="reveal"><summary data-i18n="q3">$q3</summary><p data-i18n="a3">$a3</p></details>
-      <details class="reveal"><summary data-i18n="q4">$q4</summary><p data-i18n="a4">$a4</p></details>
-      <details class="reveal"><summary data-i18n="q5">$q5</summary><p data-i18n="a5">$a5</p></details>
-    </div>
-  </div>
-</section>
-
-<section id="contact">
-  <div class="wrap">
-    <div class="contact reveal">
-      <div class="contact-grid">
-        <div class="contact-copy">
-          <h2 data-i18n="ct_h">$ct_h</h2>
-          <p class="sub" data-i18n="ct_p">$ct_p</p>
-          <div class="cta">
-            <a class="btn primary" href="tel:$phone">$i_phone<span data-i18n="ct_call">$ct_call</span> $phone_shown</a>
-            <a class="btn ghost" href="sms:$phone">$i_chat<span data-i18n="ct_text">$ct_text</span></a>
-            <a class="btn ghost" href="mailto:$email">$i_mail<span data-i18n="ct_mail">$ct_mail</span></a>
-          </div>
-          <p class="small" data-i18n="ct_small">$ct_small</p>
-        </div>
-        <form class="lead-form" id="lead-form" action="$lead_url" method="post" novalidate>
-          <h3 data-i18n="fm_h">$fm_h</h3>
-          <div class="row2">
-            <label><span data-i18n="fm_name">$fm_name</span> *<input name="name" autocomplete="name" maxlength="100" required></label>
-            <label><span data-i18n="fm_business">$fm_business</span><input name="business" autocomplete="organization" maxlength="150"></label>
-          </div>
-          <div class="row2">
-            <label><span data-i18n="fm_email">$fm_email</span><input name="email" type="email" autocomplete="email" maxlength="254"></label>
-            <label><span data-i18n="fm_phone">$fm_phone</span><input name="phone" type="tel" autocomplete="tel" maxlength="40"></label>
-          </div>
-          <label><span data-i18n="fm_website">$fm_website</span><input name="website" maxlength="200" placeholder="instagram.com/…"></label>
-          <label><span data-i18n="fm_message">$fm_message</span><textarea name="message" rows="4" maxlength="2000"></textarea></label>
-          <label class="hp" aria-hidden="true">Company<input name="company" tabindex="-1" autocomplete="off"></label>
-          <input type="hidden" name="t" value="0"><input type="hidden" name="lang" value="en">
-          <label class="consent"><input type="checkbox" name="consent" required><span data-i18n="fm_consent">$fm_consent</span></label>
-          <label class="consent"><input type="checkbox" name="sms_consent"><span data-i18n="fm_sms">$fm_sms</span></label>
-          <p class="form-msg" role="status" aria-live="polite"></p>
-          <button class="btn primary" type="submit"><span class="label" data-i18n="fm_send">$fm_send</span><span class="spin" aria-hidden="true"></span></button>
-        </form>
-      </div>
-    </div>
-  </div>
+    <label><span data-i18n="fm_website">$fm_website</span><input name="website" maxlength="200" placeholder="instagram.com/…"></label>
+    <label><span data-i18n="fm_message">$fm_message</span><textarea name="message" rows="3" maxlength="2000"></textarea></label>
+    <label class="hp" aria-hidden="true">Company<input name="company" tabindex="-1" autocomplete="off"></label>
+    <input type="hidden" name="t" value="0"><input type="hidden" name="lang" value="en">
+    <label class="consent"><input type="checkbox" name="consent" required><span data-i18n="fm_consent">$fm_consent</span></label>
+    <label class="consent"><input type="checkbox" name="sms_consent"><span data-i18n="fm_sms">$fm_sms</span></label>
+    <p class="form-msg" role="status" aria-live="polite"></p>
+    <button class="btn" type="submit"><span class="label" data-i18n="fm_send">$fm_send</span><span class="spin" aria-hidden="true"></span></button>
+  </form>
 </section>
 </main>
 
 <footer>
-  <div class="wrap">
-    <span>© <span id="year">2026</span> Ascend Marketing. <span data-i18n="rights">$rights</span></span>
-    <nav aria-label="Footer">
-      <a href="tel:$phone">$phone_shown</a>
-      <a href="mailto:$email">$email</a>
-      <a id="privacy" href="$privacy_base/privacy" data-en="$privacy_base/privacy" data-fr="$privacy_base/confidentialite" data-i18n="privacy">$privacy</a>
-      <a id="terms" href="$privacy_base/terms" data-en="$privacy_base/terms" data-fr="$privacy_base/conditions" data-i18n="terms">$terms</a>
-    </nav>
-  </div>
+  <span>© <span id="year">2026</span> Ascend Marketing. <span data-i18n="rights">$rights</span></span>
+  <nav aria-label="Footer">
+    <a href="tel:$phone">$phone_shown</a>
+    <a href="mailto:$email">$email</a>
+    <a id="privacy" href="$privacy_base/privacy" data-en="$privacy_base/privacy" data-fr="$privacy_base/confidentialite" data-i18n="privacy">$privacy</a>
+    <a id="terms" href="$privacy_base/terms" data-en="$privacy_base/terms" data-fr="$privacy_base/conditions" data-i18n="terms">$terms</a>
+  </nav>
 </footer>
 <script id="i18n" type="application/json">$i18n_json</script>
-<script>window.LEAD_URL = "$lead_url";</script>
+<script>window.LEAD_URL = "$lead_url"; window.EXAMPLES = $names_json;</script>
 <script src="/assets/site.js" defer></script>
 </body>
 </html>
