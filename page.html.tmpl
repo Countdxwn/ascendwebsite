@@ -1,17 +1,17 @@
 <!doctype html>
-<html lang="en" data-ex="zita">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script>
 // Before paint: language (?lang=, saved choice, else the browser's).
-(function(){var d=document.documentElement,l="en";
+(function(){var d=document.documentElement,l="en";d.classList.add("js");
 try{var q=/[?&]lang=(fr|en)/.exec(location.search);l=(q&&q[1])||localStorage.getItem("lang")||((navigator.language||"").toLowerCase().indexOf("fr")===0?"fr":"en");}catch(e){}
 if(l==="fr"){d.classList.add("wait");d.setAttribute("data-want-lang","fr");}})();
 </script>
 <title>$title</title>
 <meta name="description" content="$desc">
-<meta name="theme-color" content="#bf1f1e">
+<meta name="theme-color" content="#07090b">
 <link rel="canonical" href="$site/">
 <meta property="og:title" content="$title">
 <meta property="og:description" content="$desc">
@@ -20,83 +20,85 @@ if(l==="fr"){d.classList.add("wait");d.setAttribute("data-want-lang","fr");}})()
 <meta property="og:image" content="$site/assets/share.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" as="image" href="/assets/peak-night.webp" media="(min-aspect-ratio: 4/5)">
+<link rel="preload" as="image" href="/assets/peak-night-m.webp" media="not all and (min-aspect-ratio: 4/5)">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Sofia+Sans+Condensed:wght@800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mona+Sans:wdth,wght@75,800;100,400..700;125,500..800&display=swap">
 <link rel="stylesheet" href="/assets/style.css">
-<style>$colours</style>
 </head>
 <body>
-<header class="field">
+<header class="top">
   <a class="brand" href="/">$i_logo<span>Ascend Marketing</span></a>
   <nav aria-label="Main">
-    <a href="#examples" data-i18n="nav_ex">$nav_ex</a><a href="#how" data-i18n="nav_how">$nav_how</a><a href="#pricing" data-i18n="nav_pricing">$nav_pricing</a><a href="#faq" data-i18n="nav_faq">$nav_faq</a>
+    <a href="#work" data-i18n="nav_ex">$nav_ex</a><a href="#how" data-i18n="nav_how">$nav_how</a><a href="#pricing" data-i18n="nav_pricing">$nav_pricing</a><a href="#faq" data-i18n="nav_faq">$nav_faq</a>
   </nav>
   <button type="button" id="lang-toggle" aria-label="$lang_label" data-i18n-label="lang_label"><span data-i18n="lang_btn">$lang_btn</span></button>
   <a class="btn" href="#contact" data-i18n="nav_cta">$nav_cta</a>
 </header>
 
 <main>
-<section class="hero field">
+<section class="hero">
+  <canvas class="stars" aria-hidden="true"></canvas>
+  <div class="glow" aria-hidden="true"></div>
+  <div class="word" aria-hidden="true"><span>ASCEND</span></div>
+  <picture class="peak"><source media="not all and (min-aspect-ratio: 4/5)" srcset="/assets/peak-night-m.webp"><img src="/assets/peak-night.webp" width="2600" height="1625" alt="" fetchpriority="high"></picture>
+  <canvas class="fog" aria-hidden="true"></canvas>
   <div class="say">
     <h1 data-i18n="h1">$h1</h1>
-    <p data-i18n="lead">$lead</p>
-    <form class="start" id="start-form">
-      <label class="sr" for="start-name" data-i18n="hf_label">$hf_label</label>
-      <input id="start-name" maxlength="150" autocomplete="organization" placeholder="$hf_label" data-i18n-ph="hf_label">
-      <button class="btn" type="submit" data-i18n="cta">$cta</button>
-    </form>
+    <div>
+      <p data-i18n="lead">$lead</p>
+      <p class="go"><a class="btn big" href="#contact" data-i18n="cta">$cta</a><a class="quiet" href="#work" data-i18n="see_work">$see_work</a></p>
+    </div>
   </div>
-  <div class="show">
-    <div class="browser"><div class="bar" aria-hidden="true"><i></i><i></i><i></i></div><div class="stack">$desktops</div></div>
-    <div class="phone"><div class="stack">$phones</div></div>
-  </div>
-  <p class="cap"><span><b id="ex-name">Pizzéria Tante Zita</b> · <span data-i18n="cap">$cap</span></span> <a id="ex-open" href="/examples/zita/"><span data-i18n="open">$open</span>$i_out</a></p>
-  <div class="tabs" role="group" aria-label="$pick" data-i18n-label="pick">$tabs</div>
 </section>
 
-<section class="band head" id="examples">
-  <h2 data-i18n="ex_h">$ex_h</h2>
-  <p data-i18n="ex_p">$ex_p</p>
-</section>
-<div class="stripes">$stripes</div>
+<section class="line"><p data-i18n="say" id="line">$say</p></section>
 
-<section class="band what">
-  <div>
-    <h2 data-i18n="what_h">$what_h</h2>
-    <p class="big" data-i18n="what_p">$what_p</p>
-    <dl>
-      <div><dt data-i18n="w1h">$w1h</dt><dd data-i18n="w1p">$w1p</dd></div>
-      <div><dt data-i18n="w2h">$w2h</dt><dd data-i18n="w2p">$w2p</dd></div>
-      <div><dt data-i18n="w3h">$w3h</dt><dd data-i18n="w3p">$w3p</dd></div>
-      <div><dt data-i18n="w4h">$w4h</dt><dd data-i18n="w4p">$w4p</dd></div>
-      <div><dt data-i18n="w5h">$w5h</dt><dd data-i18n="w5p">$w5p</dd></div>
-    </dl>
+<section class="work" id="work">
+  <div class="head"><h2 data-i18n="work_h">$work_h</h2><p data-i18n="work_p">$work_p</p></div>
+  <div class="stage" id="stage"><div class="aura" aria-hidden="true"><i data-ex="lune"></i><i data-ex="goutte"></i><i data-ex="meche" class="on"></i><i data-ex="owl"></i><i data-ex="moose"></i></div>$screens</div>
+  <div class="ctl">
+    <button type="button" class="arr" id="prev" aria-label="$prev" data-i18n-label="prev">$i_left</button>
+    <div class="picks" role="group" aria-label="$nav_ex" data-i18n-label="nav_ex">$picks</div>
+    <button type="button" class="arr" id="next" aria-label="$next" data-i18n-label="next">$i_right</button>
   </div>
-  <div class="long"><img src="/assets/ex/zita-full.webp" id="ex-full" width="900" height="2500" loading="lazy" alt=""></div>
+  <p class="cap"><b id="ex-name">Salon Mèche Douce</b><a id="ex-open" href="/examples/meche/"><span data-i18n="open">$open</span>$i_out</a></p>
 </section>
 
-<section class="band how" id="how">
+<section class="what">
+  <h2 data-i18n="what_h">$what_h</h2>
+  <dl>
+    <div><dt data-i18n="w1h">$w1h</dt><dd data-i18n="w1p">$w1p</dd></div>
+    <div><dt data-i18n="w2h">$w2h</dt><dd data-i18n="w2p">$w2p</dd></div>
+    <div><dt data-i18n="w3h">$w3h</dt><dd data-i18n="w3p">$w3p</dd></div>
+    <div><dt data-i18n="w4h">$w4h</dt><dd data-i18n="w4p">$w4p</dd></div>
+    <div><dt data-i18n="w5h">$w5h</dt><dd data-i18n="w5p">$w5p</dd></div>
+  </dl>
+</section>
+
+<section class="how" id="how">
   <div class="head"><h2 data-i18n="how_h">$how_h</h2><p data-i18n="how_p">$how_p</p></div>
-  <ol>
-    <li><div class="pic a" aria-hidden="true"><span class="typed">Salon Mèche Douce<i></i></span></div><h3 data-i18n="s1h">$s1h</h3><p data-i18n="s1p">$s1p</p></li>
-    <li><div class="pic b" aria-hidden="true"><div class="phone"><img src="/assets/ex/meche-m.webp" width="780" height="1688" loading="lazy" alt=""></div><span class="note">$i_mail<span data-i18n="s2msg">$s2msg</span></span></div><h3 data-i18n="s2h">$s2h</h3><p data-i18n="s2p">$s2p</p></li>
-    <li><div class="pic c" aria-hidden="true"><div class="browser"><div class="bar"><i></i><i></i><i></i><span>$i_lock salonmechedouce.ca</span></div><img src="/assets/ex/meche-d.webp" width="1600" height="1000" loading="lazy" alt=""></div></div><h3 data-i18n="s3h">$s3h</h3><p data-i18n="s3p">$s3p</p></li>
-  </ol>
-</section>
-
-<section class="band price" id="pricing">
-  <h2 data-i18n="pr_h">$pr_h</h2>
-  <div class="nums">
-    <div><strong data-i18n="pr0">$pr0</strong><h3 data-i18n="pr0h">$pr0h</h3><p data-i18n="pr0p">$pr0p</p></div>
-    <div><strong data-i18n="pr1">$pr1</strong><h3 data-i18n="pr1h">$pr1h</h3><p data-i18n="pr1p">$pr1p</p></div>
-    <div><strong data-i18n="pr2">$pr2</strong><h3 data-i18n="pr2h">$pr2h</h3><p data-i18n="pr2p">$pr2p</p></div>
+  <div class="climb">
+    <picture><source media="(max-width:860px)" srcset="/assets/climb-m.webp"><img src="/assets/climb.webp" width="2200" height="1120" loading="lazy" decoding="async" alt=""></picture>
+    <ol>
+      <li><h3 data-i18n="s1h">$s1h</h3><p data-i18n="s1p">$s1p</p></li>
+      <li><h3 data-i18n="s2h">$s2h</h3><p data-i18n="s2p">$s2p</p></li>
+      <li><h3 data-i18n="s3h">$s3h</h3><p data-i18n="s3p">$s3p</p></li>
+    </ol>
   </div>
-  <p class="foot"><a class="btn" href="#contact" data-i18n="cta">$cta</a> <span data-i18n="pr_note">$pr_note</span></p>
 </section>
 
-<section class="band ask" id="faq">
-  <div><h2 data-i18n="about_h">$about_h</h2><p class="big" data-i18n="about_p">$about_p</p></div>
+<section class="price" id="pricing">
+  <h2 data-i18n="pr_h">$pr_h</h2>
+  <div class="row"><strong data-i18n="pr0">$pr0</strong><div><h3 data-i18n="pr0h">$pr0h</h3><p data-i18n="pr0p">$pr0p</p></div></div>
+  <div class="row lit"><strong data-i18n="pr1">$pr1</strong><div><h3 data-i18n="pr1h">$pr1h</h3><p data-i18n="pr1p">$pr1p</p></div></div>
+  <div class="row"><strong data-i18n="pr2">$pr2</strong><div><h3 data-i18n="pr2h">$pr2h</h3><p data-i18n="pr2p">$pr2p</p></div></div>
+  <p class="note" data-i18n="pr_note">$pr_note</p>
+</section>
+
+<section class="ask" id="faq">
+  <div><h2 data-i18n="about_h">$about_h</h2><p class="about" data-i18n="about_p">$about_p</p></div>
   <div>
     <h2 data-i18n="faq_h">$faq_h</h2>
     <details open><summary data-i18n="q1">$q1</summary><p data-i18n="a1">$a1</p></details>
@@ -107,50 +109,53 @@ if(l==="fr"){d.classList.add("wait");d.setAttribute("data-want-lang","fr");}})()
   </div>
 </section>
 
-<section class="band contact field" id="contact">
-  <div>
-    <h2 data-i18n="ct_h">$ct_h</h2>
-    <p class="big" data-i18n="ct_p">$ct_p</p>
-    <p class="reach">
-      <a href="tel:$phone">$i_phone<span><span data-i18n="ct_call">$ct_call</span> $phone_shown</span></a>
-      <a href="sms:$phone">$i_chat<span data-i18n="ct_text">$ct_text</span></a>
-      <a href="mailto:$email">$i_mail<span>$email</span></a>
-    </p>
-    <p class="small" data-i18n="ct_small">$ct_small</p>
+<div class="dawn" aria-hidden="true"></div>
+<section class="day" id="contact">
+  <img class="peak2" src="/assets/peak-day.webp" width="2200" height="1375" loading="lazy" decoding="async" alt="">
+  <div class="in">
+    <div>
+      <h2 data-i18n="ct_h">$ct_h</h2>
+      <p class="about" data-i18n="ct_p">$ct_p</p>
+      <p class="reach">
+        <a href="tel:$phone">$i_phone<span><span data-i18n="ct_call">$ct_call</span> $phone_shown</span></a>
+        <a href="sms:$phone">$i_chat<span data-i18n="ct_text">$ct_text</span></a>
+        <a href="mailto:$email">$i_mail<span>$email</span></a>
+      </p>
+      <p class="small" data-i18n="ct_small">$ct_small</p>
+    </div>
+    <form class="lead-form" id="lead-form" action="$lead_url" method="post" novalidate>
+      <h3 data-i18n="fm_h">$fm_h</h3>
+      <div class="row2">
+        <label><span data-i18n="fm_name">$fm_name</span> *<input name="name" autocomplete="name" maxlength="100" required></label>
+        <label><span data-i18n="fm_business">$fm_business</span><input name="business" autocomplete="organization" maxlength="150"></label>
+      </div>
+      <div class="row2">
+        <label><span data-i18n="fm_email">$fm_email</span><input name="email" type="email" autocomplete="email" maxlength="254"></label>
+        <label><span data-i18n="fm_phone">$fm_phone</span><input name="phone" type="tel" autocomplete="tel" maxlength="40"></label>
+      </div>
+      <label><span data-i18n="fm_website">$fm_website</span><input name="website" maxlength="200" placeholder="instagram.com/…"></label>
+      <label><span data-i18n="fm_message">$fm_message</span><textarea name="message" rows="3" maxlength="2000"></textarea></label>
+      <label class="hp" aria-hidden="true">Company<input name="company" tabindex="-1" autocomplete="off"></label>
+      <input type="hidden" name="t" value="0"><input type="hidden" name="lang" value="en">
+      <label class="consent"><input type="checkbox" name="consent" required><span data-i18n="fm_consent">$fm_consent</span></label>
+      <label class="consent"><input type="checkbox" name="sms_consent"><span data-i18n="fm_sms">$fm_sms</span></label>
+      <p class="form-msg" role="status" aria-live="polite"></p>
+      <button class="btn" type="submit"><span class="label" data-i18n="fm_send">$fm_send</span><span class="spin" aria-hidden="true"></span></button>
+    </form>
   </div>
-  <form class="lead-form" id="lead-form" action="$lead_url" method="post" novalidate>
-    <h3 data-i18n="fm_h">$fm_h</h3>
-    <div class="row2">
-      <label><span data-i18n="fm_name">$fm_name</span> *<input name="name" autocomplete="name" maxlength="100" required></label>
-      <label><span data-i18n="fm_business">$fm_business</span><input name="business" autocomplete="organization" maxlength="150"></label>
-    </div>
-    <div class="row2">
-      <label><span data-i18n="fm_email">$fm_email</span><input name="email" type="email" autocomplete="email" maxlength="254"></label>
-      <label><span data-i18n="fm_phone">$fm_phone</span><input name="phone" type="tel" autocomplete="tel" maxlength="40"></label>
-    </div>
-    <label><span data-i18n="fm_website">$fm_website</span><input name="website" maxlength="200" placeholder="instagram.com/…"></label>
-    <label><span data-i18n="fm_message">$fm_message</span><textarea name="message" rows="3" maxlength="2000"></textarea></label>
-    <label class="hp" aria-hidden="true">Company<input name="company" tabindex="-1" autocomplete="off"></label>
-    <input type="hidden" name="t" value="0"><input type="hidden" name="lang" value="en">
-    <label class="consent"><input type="checkbox" name="consent" required><span data-i18n="fm_consent">$fm_consent</span></label>
-    <label class="consent"><input type="checkbox" name="sms_consent"><span data-i18n="fm_sms">$fm_sms</span></label>
-    <p class="form-msg" role="status" aria-live="polite"></p>
-    <button class="btn" type="submit"><span class="label" data-i18n="fm_send">$fm_send</span><span class="spin" aria-hidden="true"></span></button>
-  </form>
+  <footer>
+    <span>© <span id="year">2026</span> Ascend Marketing. <span data-i18n="rights">$rights</span></span>
+    <nav aria-label="Footer">
+      <a href="tel:$phone">$phone_shown</a>
+      <a href="mailto:$email">$email</a>
+      <a id="privacy" href="$privacy_base/privacy" data-en="$privacy_base/privacy" data-fr="$privacy_base/confidentialite" data-i18n="privacy">$privacy</a>
+      <a id="terms" href="$privacy_base/terms" data-en="$privacy_base/terms" data-fr="$privacy_base/conditions" data-i18n="terms">$terms</a>
+    </nav>
+  </footer>
 </section>
 </main>
-
-<footer>
-  <span>© <span id="year">2026</span> Ascend Marketing. <span data-i18n="rights">$rights</span></span>
-  <nav aria-label="Footer">
-    <a href="tel:$phone">$phone_shown</a>
-    <a href="mailto:$email">$email</a>
-    <a id="privacy" href="$privacy_base/privacy" data-en="$privacy_base/privacy" data-fr="$privacy_base/confidentialite" data-i18n="privacy">$privacy</a>
-    <a id="terms" href="$privacy_base/terms" data-en="$privacy_base/terms" data-fr="$privacy_base/conditions" data-i18n="terms">$terms</a>
-  </nav>
-</footer>
 <script id="i18n" type="application/json">$i18n_json</script>
-<script>window.LEAD_URL = "$lead_url"; window.EXAMPLES = $names_json;</script>
+<script>window.LEAD_URL = "$lead_url";</script>
 <script src="/assets/site.js" defer></script>
 </body>
 </html>
