@@ -47,7 +47,7 @@ d.setAttribute("data-theme",t==="light"?"light":"dark");if(l==="fr"){d.classList
       <h1 class="reveal" style="--d:.08s"><span data-i18n="h1a">$h1a</span> <span class="gradient" data-i18n="h1b">$h1b</span></h1>
       <p class="lead reveal" style="--d:.16s" data-i18n="lead">$lead</p>
       <div class="cta reveal" style="--d:.24s">
-        <a class="btn primary" href="#contact">$i_image<span data-i18n="cta1">$cta1</span></a>
+        <a class="btn primary" href="#contact">$i_eye<span data-i18n="cta1">$cta1</span></a>
         <a class="btn ghost" href="#pricing" data-i18n="cta2">$cta2</a>
       </div>
       <div class="trust reveal" style="--d:.32s">
@@ -56,16 +56,14 @@ d.setAttribute("data-theme",t==="light"?"light":"dark");if(l==="fr"){d.classList
     </div>
     <div class="reveal" style="--d:.2s">
       <div class="player">
-        <div class="screen bars" aria-hidden="true">
-          <div class="scene s1"><b data-i18n="scene1">$scene1</b><em data-i18n="scene1s">$scene1s</em></div>
-          <div class="scene s2"><b data-i18n="scene2">$scene2</b><em data-i18n="scene2s">$scene2s</em></div>
-          <div class="scene s3"><b data-i18n="scene3">$scene3</b><em data-i18n="scene3s">$scene3s</em></div>
-          <div class="rec"><i></i>REC</div>
-          <div class="play">$i_play</div>
-          <div class="timeline"><i></i></div>
+        <div class="bar" aria-hidden="true"><i></i><i></i><i></i><span data-i18n="url">$url</span></div>
+        <div class="screen" aria-hidden="true">
+          <div class="scene site s1"><span class="menu"><i></i><i></i><i></i></span><b data-i18n="scene1">$scene1</b><em data-i18n="scene1s">$scene1s</em><span class="tiles"><i></i><i></i><i></i></span></div>
+          <div class="scene site s2"><span class="menu"><i></i><i></i><i></i></span><b data-i18n="scene2">$scene2</b><em data-i18n="scene2s">$scene2s</em><span class="tiles"><i></i><i></i><i></i></span></div>
+          <div class="scene site s3"><span class="menu"><i></i><i></i><i></i></span><b data-i18n="scene3">$scene3</b><em data-i18n="scene3s">$scene3s</em><span class="tiles"><i></i><i></i><i></i></span></div>
         </div>
         <div class="chip a"><span class="dot">$i_heart</span><span><b data-i18n="chip1b">$chip1b</b><span data-i18n="chip1s">$chip1s</span></span></div>
-        <div class="chip b"><span class="dot">$i_image</span><span><b data-i18n="chip2b">$chip2b</b><span data-i18n="chip2s">$chip2s</span></span></div>
+        <div class="chip b"><span class="dot">$i_eye</span><span><b data-i18n="chip2b">$chip2b</b><span data-i18n="chip2s">$chip2s</span></span></div>
       </div>
     </div>
   </div>
@@ -75,9 +73,9 @@ d.setAttribute("data-theme",t==="light"?"light":"dark");if(l==="fr"){d.classList
   <div class="wrap">
     <div class="center reveal"><span class="kicker" data-i18n="how_k">$how_k</span><h2 data-i18n="how_h">$how_h</h2><p class="sub" data-i18n="how_p">$how_p</p></div>
     <div class="steps">
-      <article class="card step reveal"><div class="icon">$i_image</div><h3 data-i18n="s1h">$s1h</h3><p data-i18n="s1p">$s1p</p></article>
-      <article class="card step reveal" style="--d:.1s"><div class="icon">$i_film</div><h3 data-i18n="s2h">$s2h</h3><p data-i18n="s2p">$s2p</p></article>
-      <article class="card step reveal" style="--d:.2s"><div class="icon">$i_heart</div><h3 data-i18n="s3h">$s3h</h3><p data-i18n="s3p">$s3p</p></article>
+      <article class="card step reveal"><div class="icon">$i_pen</div><h3 data-i18n="s1h">$s1h</h3><p data-i18n="s1p">$s1p</p></article>
+      <article class="card step reveal" style="--d:.1s"><div class="icon">$i_eye</div><h3 data-i18n="s2h">$s2h</h3><p data-i18n="s2p">$s2p</p></article>
+      <article class="card step reveal" style="--d:.2s"><div class="icon">$i_globe</div><h3 data-i18n="s3h">$s3h</h3><p data-i18n="s3p">$s3p</p></article>
     </div>
   </div>
 </section>
@@ -89,7 +87,9 @@ d.setAttribute("data-theme",t==="light"?"light":"dark");if(l==="fr"){d.classList
       <ul class="list"><li>$i_check<span data-i18n="w1">$w1</span></li><li>$i_check<span data-i18n="w2">$w2</span></li><li>$i_check<span data-i18n="w3">$w3</span></li><li>$i_check<span data-i18n="w4">$w4</span></li></ul>
     </div>
     <div class="formats reveal" style="--d:.15s" aria-hidden="true">
-      <div class="fmt f916">9:16 · <span data-i18n="f1">$f1</span></div><div class="fmt f11">1:1 · <span data-i18n="f2">$f2</span></div><div class="fmt f169">16:9 · <span data-i18n="f3">$f3</span></div>
+      <div class="fmt site f916"><span class="menu"><i></i><i></i><i></i></span><span class="lines"><i></i><i></i></span><span class="tiles"><i></i><i></i><i></i></span><span data-i18n="f1">$f1</span></div>
+      <div class="fmt site f11"><span class="menu"><i></i><i></i><i></i></span><span class="lines"><i></i><i></i></span><span class="tiles"><i></i><i></i><i></i></span><span data-i18n="f2">$f2</span></div>
+      <div class="fmt site f169"><span class="menu"><i></i><i></i><i></i></span><span class="lines"><i></i><i></i></span><span class="tiles"><i></i><i></i><i></i></span><span data-i18n="f3">$f3</span></div>
     </div>
   </div>
 </section>
@@ -105,34 +105,17 @@ d.setAttribute("data-theme",t==="light"?"light":"dark");if(l==="fr"){d.classList
     <div class="plans">
       <article class="card plan reveal">
         <h3 data-i18n="p1h">$p1h</h3>
-        <div class="price">$$<span data-amount data-usd="$usd_single" data-cad="$cad_single">$usd_single</span><span class="cur">USD</span></div>
+        <div class="price"><span class="pre">$$</span>0<span class="post">&nbsp;$$</span></div>
         <div class="note" data-i18n="p1n">$p1n</div>
         <ul><li>$i_check<span data-i18n="p1a">$p1a</span></li><li>$i_check<span data-i18n="p1b">$p1b</span></li><li>$i_check<span data-i18n="p1c">$p1c</span></li></ul>
-        <a class="btn ghost" href="#contact" data-i18n="choose">$choose</a>
-      </article>
-      <article class="card plan featured reveal" style="--d:.1s">
-        <span class="badge" data-i18n="popular">$popular</span>
-        <h3 data-i18n="p2h">$p2h</h3>
-        <div class="price">$$<span data-amount data-usd="$usd_launch" data-cad="$cad_launch">$usd_launch</span><span class="cur">USD</span></div>
-        <div class="note" data-i18n="p2n">$p2n</div>
-        <ul><li>$i_check<span data-i18n="p2a">$p2a</span></li><li>$i_check<span data-i18n="p2b">$p2b</span></li><li>$i_check<span data-i18n="p2c">$p2c</span></li></ul>
         <a class="btn primary" href="#contact" data-i18n="choose">$choose</a>
       </article>
-      <article class="card plan reveal" style="--d:.2s">
-        <h3 data-i18n="p3h">$p3h</h3>
-        <div class="price">$$<span data-amount data-usd="$usd_monthly" data-cad="$cad_monthly">$usd_monthly</span><small data-i18n="per_month">$per_month</small><span class="cur">USD</span></div>
-        <div class="note" data-i18n="p3n">$p3n</div>
-        <ul><li>$i_check<span data-i18n="p3a">$p3a</span></li><li>$i_check<span data-i18n="p3b">$p3b</span></li><li>$i_check<span data-i18n="p3c">$p3c</span></li></ul>
-        <a class="btn ghost" href="#contact" data-i18n="choose">$choose</a>
+      <article class="card plan featured reveal" style="--d:.1s">
+        <h3 data-i18n="p2h">$p2h</h3>
+        <div class="price"><span class="pre">$$</span><span data-amount data-usd="$usd_site" data-cad="$cad_site">$usd_site</span><span class="post">&nbsp;$$</span><span class="cur">USD</span> <small data-i18n="one_time">$one_time</small></div>
+        <div class="note" data-i18n="p2n">$p2n</div>
+        <ul><li>$i_check<span data-i18n="p2a">$p2a</span></li><li>$i_check<span data-i18n="p2b">$p2b</span></li><li>$i_check<span data-i18n="p2c">$p2c</span></li><li>$i_check<span data-i18n="p2d">$p2d</span></li></ul>
       </article>
-    </div>
-    <div class="card photo-packs reveal">
-      <div class="pp-copy"><div class="icon">$i_image</div><div><h3 data-i18n="ph_h">$ph_h</h3><p data-i18n="ph_p">$ph_p</p></div></div>
-      <div class="pp-prices">
-        <div><span data-i18n="ph_10">$ph_10</span><b>$$<span data-amount data-usd="$usd_ph10" data-cad="$cad_ph10">$usd_ph10</span> <span class="cur">USD</span></b></div>
-        <div><span data-i18n="ph_25">$ph_25</span><b>$$<span data-amount data-usd="$usd_ph25" data-cad="$cad_ph25">$usd_ph25</span> <span class="cur">USD</span></b></div>
-        <a class="btn ghost" href="#contact" data-i18n="choose">$choose</a>
-      </div>
     </div>
   </div>
 </section>
@@ -142,7 +125,7 @@ d.setAttribute("data-theme",t==="light"?"light":"dark");if(l==="fr"){d.classList
     <div class="center reveal"><span class="kicker" data-i18n="about_k">$about_k</span><h2 data-i18n="about_h">$about_h</h2><p class="sub" data-i18n="about_p">$about_p</p></div>
     <div class="steps">
       <article class="card reveal"><div class="icon">$i_pin</div><h3 data-i18n="v1h">$v1h</h3><p data-i18n="v1p">$v1p</p></article>
-      <article class="card reveal" style="--d:.1s"><div class="icon">$i_film</div><h3 data-i18n="v2h">$v2h</h3><p data-i18n="v2p">$v2p</p></article>
+      <article class="card reveal" style="--d:.1s"><div class="icon">$i_wrench</div><h3 data-i18n="v2h">$v2h</h3><p data-i18n="v2p">$v2p</p></article>
       <article class="card reveal" style="--d:.2s"><div class="icon">$i_heart</div><h3 data-i18n="v3h">$v3h</h3><p data-i18n="v3p">$v3p</p></article>
     </div>
   </div>
